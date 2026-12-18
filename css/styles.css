@@ -1,0 +1,38 @@
+/* Balam Studio — estilos globales */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+img,svg{max-width:100%}
+::selection{background:#C9A45C;color:#0B0B0C}
+a:focus-visible,button:focus-visible{outline:2px solid #E4CB91;outline-offset:3px;border-radius:6px}
+body{margin:0;background:#0B0B0C}
+a{color:#C9A45C;text-decoration:none}a:hover{color:#E4CB91}
+.card{transition:border-color .4s ease,transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease}
+.card:hover{border-color:rgba(201,164,92,.7);transform:translateY(-6px);box-shadow:0 24px 60px rgba(201,164,92,.14)}
+.card:hover .ico{transform:scale(1.12) rotate(-6deg)}.ico{transition:transform .4s ease}
+.btn-gold{transition:background .25s ease,transform .25s ease,box-shadow .25s ease}.btn-gold:hover{background:#E4CB91;transform:translateY(-2px);box-shadow:0 12px 30px rgba(201,164,92,.35)}
+.btn-line{transition:background .25s ease,transform .25s ease}.btn-line:hover{background:rgba(201,164,92,.12);transform:translateY(-2px)}
+.nav-link{transition:color .25s ease,border-color .25s ease}.nav-link:hover{color:#EFE9DD !important;border-bottom-color:rgba(201,164,92,.6) !important}
+.cell{transition:background .4s ease}.cell:hover{background:rgba(201,164,92,.06)}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes shine{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(201,164,92,.55)}100%{box-shadow:0 0 0 18px rgba(201,164,92,0)}}
+@keyframes pan{to{background-position:64px 64px}}
+@keyframes glow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.15)}}
+.rise{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}.shine{background:linear-gradient(100deg,#C9A45C 30%,#FFF1C9 50%,#C9A45C 70%) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4.5s linear infinite}
+.float{animation:float 6s ease-in-out infinite}.float2{animation:float 7s ease-in-out -2s infinite}.bar{transform-origin:bottom;animation:grow 1.4s cubic-bezier(.2,.7,.2,1) both}
+.marquee{animation:marquee 32s linear infinite}.spin{animation:spin 60s linear infinite}.spin-r{animation:spin 40s linear reverse infinite}.pulse{animation:pulse 2.2s ease-out infinite}.pan{animation:pan 8s linear infinite}.glow{animation:glow 7s ease-in-out infinite}
+@supports (animation-timeline: view()){.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+@media (max-width:860px){.nav-links{order:3;width:100%;overflow-x:auto;gap:22px !important;padding-bottom:4px}}
+
+@media (max-width:860px){.nav-links{flex-wrap:wrap;overflow:visible !important;gap:0 20px !important}}
+/* Aparición al hacer scroll en navegadores sin animation-timeline (Safari, Firefox) */
+@supports not (animation-timeline: view()){
+  .js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .js .reveal.in{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.js .reveal{opacity:1 !important;transform:none !important}}
